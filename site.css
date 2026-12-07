@@ -198,10 +198,16 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .gal-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* 대표 프로젝트 */
-.flag { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: start; }
-.flag + .flag { padding-top: 72px; border-top: 1px solid var(--line); }
-.flag:nth-child(even) .flag-gal { order: 2; }
-.flag h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -0.035em; }
+#flagList { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.flag { display: flex; flex-direction: column; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.flag .gal-frame { box-shadow: none; }
+.flag-gal { margin-bottom: 24px; }
+.flag > div:last-child { display: flex; flex-direction: column; flex: 1; }
+.flag .bul { margin-bottom: 28px; }
+/* 홀수 개일 때 마지막 하나는 가로로 넓게 */
+.flag:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.flag:last-child:nth-child(odd) .flag-gal { margin-bottom: 0; }
+.flag h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.25; letter-spacing: -0.035em; }
 .flag-one { margin-top: 10px; color: var(--muted); }
 .kv { margin-top: 20px; display: grid; gap: 8px; }
 .kv > div { display: grid; grid-template-columns: 3.4em 1fr; gap: 12px; }
@@ -215,22 +221,24 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .flag-role { margin-top: 8px; font-size: 15px; line-height: 1.65; }
 .nb { white-space: nowrap; }
 .bul { margin-top: 10px; display: grid; gap: 6px; font-size: 15.5px; }
-.flag-more { margin-top: 28px; min-height: 44px; padding: 0 22px; font-size: 15px; }
+.flag-more { margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 22px; font-size: 15px; }
 
 /* 목록 */
-.rows { margin-top: 32px; border-top: 1px solid var(--ink); }
+.rows { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+#companyRows .row-thumb { aspect-ratio: 16 / 7.5; }
+#personalRows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sub + .rows { margin-top: 16px; }
 .row {
-  display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 28px; align-items: start;
-  padding: 22px 14px; margin: 0 -14px;
-  border-bottom: 1px solid var(--line); border-radius: 14px;
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
   text-decoration: none;
-  transition: background-color .25s;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
 }
-.row:hover { background: var(--surface); }
+.row:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--muted); }
+.row > div:last-child { padding: 18px 20px 22px; }
 .row-thumb {
-  width: 188px; aspect-ratio: 16 / 10.4;
-  border: 1px solid var(--line); border-radius: 10px;
+  width: 100%; aspect-ratio: 16 / 9.6;
+  border-bottom: 1px solid var(--line);
   background: var(--tint); overflow: hidden;
   display: grid; place-items: center; font-weight: 800; color: var(--muted); font-size: 1.3rem;
 }
@@ -327,9 +335,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .hero-grid, .flag, .d-grid, .d-body, .sec-split > .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .sec-split > .wrap > h2 { position: static; }
   .profile { position: static; }
-  .flag:nth-child(even) .flag-gal { order: 0; }
-  .flag { margin-top: 48px; }
-  .flag + .flag { padding-top: 48px; }
+  #flagList { grid-template-columns: minmax(0, 1fr); }
+  .flag:last-child:nth-child(odd) { display: flex; align-items: stretch; }
+  .flag:last-child:nth-child(odd) .flag-gal { margin-bottom: 24px; }
+  #personalRows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ways, .certs { grid-template-columns: 1fr; }
   .sec { padding: 64px 0; }
   .d-toc { display: none; }
@@ -344,8 +353,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .running a { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
   .running span { grid-column: 1; grid-row: 2; }
   .running em { grid-row: 1 / span 2; grid-column: 2; }
-  .row { grid-template-columns: 1fr; gap: 14px; }
-  .row-thumb { width: 100%; }
+  .rows, #personalRows { grid-template-columns: minmax(0, 1fr); }
+  .flag { padding: 18px; }
   .time li, .skills > div, .contact-list li { grid-template-columns: 1fr; gap: 4px; }
   .time-when { padding: 0 0 6px 33px; }
   .way, .profile-body { padding: 22px; }
@@ -391,9 +400,12 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .gal-frame::before { height: 12pt; background: var(--tint); }
   .gal-frame button { inset: 12pt 0 0 0; padding: 4pt; }
   .gal-cap { margin-top: 4pt; font-size: 8.5pt; min-height: 0; }
-  .flag { margin-top: 10pt; grid-template-columns: 36% 1fr; gap: 14pt; break-inside: avoid; }
-  .flag + .flag { padding-top: 10pt; }
-  .flag:nth-child(even) .flag-gal { order: 0; }
+  #flagList { margin-top: 10pt; gap: 8pt; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #companyRows .row-thumb { height: 76pt; }
+  .flag { padding: 8pt; border-radius: 8pt; break-inside: avoid; }
+  .flag-gal { margin-bottom: 6pt; }
+  .flag .bul { margin-bottom: 0; }
+  .flag:last-child:nth-child(odd) { grid-template-columns: 40% 1fr; gap: 12pt; }
   .flag h3 { font-size: 12.5pt; }
   .flag-one { margin-top: 3pt; font-size: 9.5pt; }
   .flag .kv { margin-top: 6pt; padding: 5pt 8pt; font-size: 9.5pt; gap: 2pt; border-radius: 6pt; }
@@ -403,9 +415,11 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .flag-role { margin-top: 2pt; font-size: 9pt; }
   .bul { margin-top: 3pt; font-size: 9pt; gap: 2pt; }
 
-  .rows { margin-top: 6pt; }
-  .row { padding: 6pt 0; margin: 0; grid-template-columns: 76pt 1fr; gap: 10pt; border-radius: 0; }
-  .row-thumb { width: 76pt; height: 48pt; aspect-ratio: auto; min-height: 0; border-radius: 4pt; font-size: 10pt; }
+  .rows { margin-top: 6pt; gap: 7pt; }
+  #personalRows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .row { border-radius: 6pt; }
+  .row > div:last-child { padding: 5pt 7pt 6pt; }
+  .row-thumb { height: 62pt; aspect-ratio: auto; min-height: 0; font-size: 10pt; }
   .row h3 { font-size: 10.5pt; }
   .row p { font-size: 9pt; }
   .row .kv { margin-top: 3pt; font-size: 9pt; }

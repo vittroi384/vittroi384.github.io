@@ -106,16 +106,6 @@ DATA.projects.filter(p => p.flagship).forEach(p => {
   g.classList.add('flag-gal');
   const t = el('div');
   t.append(el('h3', null, p.name), el('p', 'flag-one', p.one), kv([['문제', p.problem], ['해결', p.solution]]));
-  if (p.role) {
-    const parts = p.role.replace(/\.$/, '').split(' → ');
-    if (parts.length > 1) {
-      const ol = el('ol', 'steps');
-      parts.forEach(s => ol.append(el('li', null, s)));
-      t.append(el('h4', null, '맡은 일, 진행 순서대로'), ol);
-    } else {
-      t.append(el('h4', null, '맡은 일'), el('p', 'flag-role', p.role));
-    }
-  }
   t.append(el('h4', null, '숫자'), bullets(p.facts));
   const more = el('a', 'btn btn-solid flag-more', '설계와 과정 자세히 보기');
   more.href = `#/p/${p.slug}`;
