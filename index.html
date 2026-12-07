@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전학수 포트폴리오</title>
+<meta name="description" content="한 번 확정된 값이 나중에 달라지지 않게 만드는 백엔드 개발자 전학수의 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <a class="head-name" href="#top">전학수</a>
+    <nav class="head-nav" aria-label="구역 이동">
+      <a href="#way">일하는 방식</a>
+      <a href="#company">회사 업무</a>
+      <a href="#personal">개인 프로젝트</a>
+      <a href="#career">경력</a>
+      <a href="#contact">연락</a>
+    </nav>
+    <div class="head-tools">
+      <button class="btn" id="themeBtn" type="button">어두운 화면</button>
+      <button class="btn btn-solid" id="pdfBtn" type="button">PDF로 저장</button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>한 번 확정된 값이 나중에 달라지지 않게 만듭니다.</h1>
+        <p class="hero-lead">㈜아코스쿨에서 급여정산, QR 스탬프 랠리, 사내 문서 챗봇의 서버와 데이터를 맡고 있습니다. 업무 시스템 5개를 설계부터 개발, 배포, 운영까지 담당합니다. 이전에는 <span class="nb">㈜아이티아이즈의</span> 공공 SI 사업에서 Java와 Spring으로 모듈 4개를 구현했습니다.</p>
+        <h2 class="running-title">지금 운영 중인 것</h2>
+        <ul class="running">
+          <li><a href="#/p/tutorpay"><strong>TutorPay 강사 급여정산</strong><span>담당자 3명이 매일 사용</span><em class="co">회사</em></a></li>
+          <li><a href="#/p/rag"><strong>사내 문서 RAG 챗봇</strong><span>2026.05부터 전 직원 사용</span><em class="co">회사</em></a></li>
+          <li><a href="#/p/bid"><strong>입찰공고 자동화</strong><span>2026.05부터 영업팀 사용</span><em class="co">회사</em></a></li>
+          <li><a href="#/p/meal"><strong>급식 알레르기 판별</strong><span>2026.09부터 초등학교 1개교 사용</span><em class="co">회사</em></a></li>
+          <li><a href="#/p/stamp"><strong>부스 QR 스탬프 랠리</strong><span>행사 3개에서 방문객 약 1만 명 이용</span><em class="co">회사</em></a></li>
+          <li><a href="#/p/getqr"><strong>GetQRMaker</strong><span>2026.10 공개, 10개 언어</span><em>개인</em></a></li>
+          <li><a href="#/p/localconvert"><strong>LocalConvert</strong><span>2026.11 공개, 10개 언어</span><em>개인</em></a></li>
+        </ul>
+      </div>
+
+      <aside class="profile" aria-label="프로필">
+        <div class="profile-body">
+          <p class="profile-name">전학수</p>
+          <p class="profile-job">백엔드 개발자</p>
+          <dl class="profile-list">
+            <div><dt>소속</dt><dd>㈜아코스쿨 미래사업본부 연구원<br>2026.03 ~ 재직 중</dd></div>
+            <div><dt>이전 경력</dt><dd>㈜아이티아이즈 디지털플랫폼본부<br>2023.08 ~ 2024.02</dd></div>
+            <div><dt>학력</dt><dd>목포대학교 컴퓨터공학과 졸업</dd></div>
+            <div><dt>자격</dt><dd>SQL 개발자(SQLD), 정보처리기사 필기 합격</dd></div>
+            <div><dt>주로 쓰는 기술</dt><dd>TypeScript, PostgreSQL, Python, FastAPI</dd></div>
+          </dl>
+          <div class="profile-links">
+            <a class="btn" href="mailto:jjook924@gmail.com">이메일 보내기</a>
+            <a class="btn" href="https://github.com/vittroi384" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec sec-split" id="way">
+    <div class="wrap">
+      <h2>일하는 방식</h2>
+      <div class="sec-body">
+      <p class="sec-lead">2026년 3월 입사해 처음 맡은 일은 종이와 시트로 처리하던 강사 급여정산을 웹과 DB로 옮기는 것이었습니다. 강의마다 원천징수가 3.3%인지 8.8%인지 비과세인지를 담당자가 기억으로 구분하고 있어, 기준을 물어 세금 구분을 강의 기록의 선택 항목으로 만들었습니다. 그 뒤로 맡은 시스템도 같은 방식으로 만들어 운영하고 있습니다.</p>
+      <div class="ways">
+        <article class="way">
+          <h3>반드시 지켜야 하는 규칙은 서버와 DB에 둡니다</h3>
+          <ul>
+            <li>단가표는 적용 시작일 기준 버전으로 관리하고, 금액은 저장 시점의 값으로 고정합니다. 단가가 바뀌어도 이미 지급한 금액은 그대로 남습니다.</li>
+            <li>마감한 달의 강의와 지급 기록은 서버가 트랜잭션 안에서 마감 여부를 검사해 변경을 거부합니다.</li>
+            <li>스탬프 랠리의 도장은 부스별 비밀 토큰과 도장 간격을 DB 함수에서 검사합니다.</li>
+          </ul>
+          <a href="#/p/tutorpay">TutorPay에서 보기</a>
+        </article>
+        <article class="way">
+          <h3>결과를 검증한 뒤에 다음 단계로 넘어갑니다</h3>
+          <ul>
+            <li>전환 전 시트에 기록된 강의 558건 전체의 금액을 새 계산값과 대조해 불일치 0건을 확인했습니다.</li>
+            <li>행사 전 실제 서버에 15분 연속 부하를 걸어 요청 35,314건을 오류 없이 처리하는 것을 확인했습니다.</li>
+            <li>같은 방문객의 요청을 겹쳐 보내 도장 간격 제한을 시험했고, 드러난 결함을 행사 전에 고쳤습니다.</li>
+          </ul>
+          <a href="#/p/stamp">스탬프 랠리에서 보기</a>
+        </article>
+        <article class="way">
+          <h3>기록을 남기고, 실패와 예외는 드러냅니다</h3>
+          <ul>
+            <li>계산 규칙과 강의 기록의 변경 이력을 전후 값과 함께 남기고, 삭제한 강의는 이력에서 되살립니다.</li>
+            <li>사내 문서 챗봇은 답변마다 근거 판정 결과를 기록하고, 근거를 찾지 못한 질문에는 찾을 수 없다고 답합니다.</li>
+            <li>급식 알레르기 판별은 알레르기 번호가 없는 메뉴를 '확인 필요'로 표시해 사람이 확인하게 합니다.</li>
+          </ul>
+          <a href="#/p/rag">RAG 챗봇에서 보기</a>
+        </article>
+        <article class="way">
+          <h3>현업의 규칙부터 묻고, 쓰는 것을 본 뒤에 끝냅니다</h3>
+          <ul>
+            <li>DB 구조를 정하기 전에 담당자에게 규칙을 먼저 묻습니다.</li>
+            <li>요청은 대장에 모아 용도를 확인하고, 순서를 정해 버전 단위로 묶어 업무 시간 외에 배포합니다.</li>
+            <li>이 절차로 요청 22건을 처리했고, 건마다 결과와 확인할 점을 적어 담당자들과 공유했습니다.</li>
+          </ul>
+          <a href="#/p/tutorpay">요청 22건의 내용 보기</a>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="company">
+    <div class="wrap">
+      <h2>회사 업무</h2>
+      <p class="sec-lead">㈜아코스쿨에서 설계부터 개발, 배포, 운영까지 맡고 있는 업무 시스템 5개입니다. 서버와 데이터 비중이 큰 세 개를 먼저 적었습니다.</p>
+      <div id="flagList"></div>
+      <h3 class="sub">그 밖에 운영 중인 시스템</h3>
+      <div class="rows" id="companyRows"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-split" id="personal">
+    <div class="wrap">
+      <h2>개인 프로젝트</h2>
+      <div class="sec-body">
+      <p class="sec-lead">회사 업무와 별개로 만든 것입니다. GetQRMaker와 LocalConvert는 공개해서 지금도 운영하고 있습니다.</p>
+      <div class="rows" id="personalRows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-split" id="career">
+    <div class="wrap">
+      <h2>경력과 학력</h2>
+      <div class="sec-body">
+      <ol class="time">
+        <li>
+          <span class="time-when">2026.03 ~ 재직 중</span>
+          <div class="time-what">
+            <strong>㈜아코스쿨 미래사업본부, 연구원</strong>
+            <p>업무 시스템 5개를 설계부터 개발, 배포, 운영까지 담당합니다. 강사 급여정산 TutorPay, 부스 QR 스탬프 랠리, 사내 문서 RAG 챗봇, 입찰공고 수집 자동화, 급식 알레르기 판별 시스템입니다.</p>
+            <p>그 외 구글 리셀 파트너 고객(교육기관 30~40곳)의 계정과 구독을 관리합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="time-when">2025.09 ~ 2025.10</span>
+          <div class="time-what">
+            <strong>코멘토 부트캠프 「클라우드 AWS 구축부터 운영까지」 수료</strong>
+            <p>AWS 네트워크 설계, 배포, 로그 수집을 실습했습니다.</p>
+            <p><a href="#/p/aws">실습 구성과 과정 보기</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="time-when">2023.08 ~ 2024.02</span>
+          <div class="time-what">
+            <strong>㈜아이티아이즈 디지털플랫폼본부, 사원</strong>
+            <p>한국산업안전보건공단(KOSHA) 작업환경 종합관리 플랫폼 구축 사업(공공 SI, 사업 인원 약 20명)에 일학습병행 과정으로 참여했습니다. 공지사항, 자료실, 팝업관리, 환기수준 모니터링 모듈 4개를 선임 개발자가 설계한 구조에 맞춰 화면부터 쿼리까지 구현했습니다.</p>
+            <p><a href="#/p/kosha">맡은 모듈과 과정 보기</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="time-when">2020.03 ~ 2024.08</span>
+          <div class="time-what">
+            <strong>목포대학교 컴퓨터공학과 졸업</strong>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="sub">자격과 수상</h3>
+      <ul class="certs">
+        <li><strong>SQL 개발자(SQLD)</strong><span>한국데이터산업진흥원, 2024.09</span></li>
+        <li><strong>정보처리기사 필기 합격</strong><span>한국산업인력공단, 2025.08</span></li>
+        <li><strong>Google Certified Educator Level 1·2</strong><span>2026.05</span></li>
+        <li><strong>LINK+ 창업 경진대회 장려상</strong><span>2021.11</span></li>
+      </ul>
+
+      <h3 class="sub">기술</h3>
+      <dl class="skills">
+        <div><dt>실무</dt><dd>PostgreSQL, Python, FastAPI, TypeScript, Next.js, Drizzle ORM, Docker, AWS EC2, GCP Cloud Run, GitHub Actions, Supabase, Git</dd></div>
+        <div><dt>이전 경력</dt><dd>Java, Spring, MyBatis</dd></div>
+        <div><dt>개인 프로젝트</dt><dd>NestJS, TypeORM</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-split" id="contact">
+    <div class="wrap">
+      <h2>연락</h2>
+      <div class="sec-body">
+      <ul class="contact-list">
+        <li><span>이메일</span><a href="mailto:jjook924@gmail.com">jjook924@gmail.com</a></li>
+        <li><span>GitHub</span><a href="https://github.com/vittroi384">github.com/vittroi384</a></li>
+        <li><span>운영 서비스</span><a href="https://getqrmaker.com">getqrmaker.com</a></li>
+      </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="detail" hidden></main>
+
+<footer class="foot"><div class="wrap">전학수 포트폴리오, 2026.12 기준</div></footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="화면 크게 보기">
+  <button class="btn lb-close" type="button" data-lb="close">닫기</button>
+  <button class="btn lb-prev" type="button" data-lb="prev" aria-label="이전 화면">이전</button>
+  <img id="lbImg" alt="">
+  <button class="btn lb-next" type="button" data-lb="next" aria-label="다음 화면">다음</button>
+  <p id="lbCap"></p>
+</dialog>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
