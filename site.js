@@ -131,7 +131,7 @@ function row(p) {
   const th = el('div', 'row-thumb');
   if (p.images.length) {
     const im = el('img');
-    im.src = p.images[0].src; im.alt = ''; im.loading = 'lazy';
+    im.src = p.images[0].src; im.alt = '';
     th.append(im);
   } else {
     th.textContent = p.name.slice(0, 3);
