@@ -2825,6 +2825,26 @@ window.PORTFOLIO = {
     {
      "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/images/hub_item_bar.jpg",
      "cap": "승인 화면(폰): 영상을 보고 올리기·거절"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/diagrams/01-system.png?v=20261211",
+     "cap": "Mango & Koda 시스템 구성도, 승인 허브와 PC 가 파일만 주고받는 구조"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/diagrams/02-erd.png?v=20261211",
+     "cap": "승인 허브 데이터 모델(ERD), 표 13개"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/diagrams/03-pipeline.png?v=20261211",
+     "cap": "제작 흐름, 한 편이 만들어지는 단계와 검사·다시 하기"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/diagrams/04-screen-flow.png?v=20261211",
+     "cap": "승인 허브 화면 흐름도"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/diagrams/05-states.png?v=20261211",
+     "cap": "편 상태 전이, 검수부터 업로드까지"
     }
    ],
    "sections": [
