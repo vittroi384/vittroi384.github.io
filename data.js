@@ -2812,19 +2812,19 @@ window.PORTFOLIO = {
    "images": [
     {
      "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/images/episode_frames.jpg",
-     "cap": "자동 실행으로 만든 시험 편의 컷 12장"
+     "cap": "12-11 자동 실행으로 만든 편 \"The Squeak\"의 컷 14장"
     },
     {
      "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/images/hub_produce_wide.jpg",
-     "cap": "승인 허브 제작 페이지"
+     "cap": "승인 허브 홈(PC): 검수 대기·제작·다음 공개"
     },
     {
      "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/images/hub_stock.jpg",
-     "cap": "재고 줄"
+     "cap": "재고 줄(폰): 채널 간격대로 자동 예약"
     },
     {
      "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/images/hub_item_bar.jpg",
-     "cap": "승인 화면"
+     "cap": "승인 화면(폰): 영상을 보고 올리기·거절"
     }
    ],
    "sections": [
