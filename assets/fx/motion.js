@@ -71,31 +71,87 @@
   reveal($$('.time > li'), 'side');
   reveal($$('.certs li')); reveal($$('.skills > div')); reveal($$('.contact-list li'), 'side');
 
-  /* ---------- 화면 띠: 모든 화면을 두 줄로 옆으로 계속 흘려 보낸다(꾸밈, 같은 화면은 각 프로젝트 안에도 있음) ---------- */
+  /* ---------- 화면 띠: 모든 화면을 무작위 순서로 두 줄에 놓고 옆으로 계속 흘려 보낸다. 잡아서 끌면 돌릴 수 있다(꾸밈, 같은 화면은 각 프로젝트 안에도 있음) ---------- */
   const DATA = window.PORTFOLIO;
   const shots = [];
   if (DATA) DATA.projects.forEach(p => p.images.slice(0, 3).forEach(im => { if (!/architecture|erd/i.test(im.src)) shots.push({ ...im, slug: p.slug, name: p.name }); }));
+  for (let i = shots.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shots[i], shots[j]] = [shots[j], shots[i]]; }
   let band = null;
   if (shots.length >= 8) {
     band = mk('div', 'band');
     band.setAttribute('aria-hidden', 'true');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
     const half = Math.ceil(shots.length / 2);
-    [shots.slice(0, half), shots.slice(half)].forEach((list, r) => {
-      const row = mk('div', 'band-row' + (r ? ' rev' : ''));
+    const rows = [shots.slice(0, half), shots.slice(half)].map((list, r) => {
+      const row = mk('div', 'band-row');
       list.forEach(s => {
         const tile = mk('figure', 'band-tile');
-        const img = mk('img'); img.src = s.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        const img = mk('img'); img.src = s.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.draggable = false;
         const cap = mk('figcaption'); cap.textContent = s.name.replace(/ (시스템|강사 급여정산 시스템)$/, '');
         tile.append(img, cap);
-        tile.addEventListener('click', () => { location.hash = '#/p/' + s.slug; });
+        tile.dataset.slug = s.slug;
         row.append(tile);
       });
-      // 끊김 없이 돌도록 같은 줄을 한 번 더 붙인다(두 번째 묶음은 읽기 도구에서 숨김)
-      [...row.children].forEach(t => { const c = t.cloneNode(true); c.addEventListener('click', () => t.click()); row.append(c); });
-      row.style.setProperty('--dur', (list.length * 6) + 's');
+      // 끊김 없이 돌도록 같은 줄을 한 번 더 붙인다
+      [...row.children].forEach(t => row.append(t.cloneNode(true)));
       band.append(row);
+      // x: 현재 위치(px), dir: 흐르는 방향, v: 지금 속도(px/s, 놓은 뒤 던진 속도가 기본 속도로 돌아온다)
+      return { row, x: 0, dir: r ? 1 : -1, v: r ? 40 : -40, w: 0 };
     });
     document.getElementById('company').after(band);
+
+    const BASE = 40; // 기본 속도(px/s)
+    const wrap = R => { if (!R.w) return; R.x %= R.w; if (R.x > 0) R.x -= R.w; };
+    const measure = () => rows.forEach(R => { R.w = R.row.scrollWidth / 2; if (R.dir > 0 && R.x === 0) R.x = -R.w / 2; wrap(R); });
+    let drag = null, last = 0, seen = false, raf = 0;
+    function frame(now) {
+      raf = 0;
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      rows.forEach(R => {
+        if (drag && drag.R === R) return;
+        const target = still.matches ? 0 : R.dir * BASE;
+        R.v += (target - R.v) * Math.min(1, dt * 2.5);
+        R.x += R.v * dt; wrap(R);
+        R.row.style.transform = `translate3d(${R.x}px,0,0)`;
+      });
+      if (seen || drag) raf = requestAnimationFrame(frame); else last = 0;
+    }
+    const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) run(); }).observe(band);
+    addEventListener('resize', measure);
+    rows.forEach(R => R.row.querySelectorAll('img').forEach(im => im.addEventListener('load', measure, { once: true })));
+    measure();
+
+    // 잡아서 끌기: 끌면 그 줄이 손을 따라오고, 놓으면 던진 속도로 흐르다 기본 속도로 돌아온다. 거의 안 움직였으면 누른 것으로 본다
+    band.addEventListener('pointerdown', e => {
+      const row = e.target.closest('.band-row'); if (!row || e.button) return;
+      const R = rows.find(r => r.row === row);
+      drag = { R, id: e.pointerId, sx: e.clientX, px: e.clientX, pt: e.timeStamp, x0: R.x, moved: false, tile: e.target.closest('.band-tile') };
+      R.v = 0;
+      band.classList.add('grabbing');
+      run();
+    });
+    band.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.sx;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; try { band.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (!drag.moved) return;
+      const dt = Math.max(1, e.timeStamp - drag.pt) / 1000;
+      drag.R.v = drag.R.v * 0.6 + ((e.clientX - drag.px) / dt) * 0.4;
+      drag.px = e.clientX; drag.pt = e.timeStamp;
+      drag.R.x = drag.x0 + dx; wrap(drag.R);
+      drag.R.row.style.transform = `translate3d(${drag.R.x}px,0,0)`;
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      band.classList.remove('grabbing');
+      if (!d.moved && e.type === 'pointerup' && d.tile) location.hash = '#/p/' + d.tile.dataset.slug;
+      d.R.v = Math.max(-2500, Math.min(2500, d.R.v));
+      run();
+    };
+    band.addEventListener('pointerup', end);
+    band.addEventListener('pointercancel', end);
   }
 
   /* ---------- 스크롤 진행 막대, 머리줄 표시 ---------- */

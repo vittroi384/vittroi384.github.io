@@ -544,15 +544,12 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 
   /* 화면 띠 */
   .band { overflow: hidden; padding: 72px 0; border-top: 1px solid var(--line); display: grid; gap: 18px; }
-  .band-row { display: flex; gap: 18px; width: max-content; padding-right: 18px; animation: band-l var(--dur, 60s) linear infinite; will-change: transform; }
-  .band-row.rev { animation-name: band-r; }
-  .band:hover .band-row { animation-play-state: paused; }
-  @keyframes band-l { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @keyframes band-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-  @media (prefers-reduced-motion: reduce) { .band-row { animation: none; } }
-  .band-tile { margin: 0; position: relative; width: 320px; aspect-ratio: 16 / 10; flex: none; border-radius: 12px; overflow: hidden; background: var(--tint); border: 1px solid var(--line); cursor: pointer; }
+  .band { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .band.grabbing, .band.grabbing * { cursor: grabbing; }
+  .band-row { display: flex; gap: 18px; width: max-content; padding-right: 18px; will-change: transform; }
+  .band-tile { margin: 0; position: relative; width: 320px; aspect-ratio: 16 / 10; flex: none; border-radius: 12px; overflow: hidden; background: var(--tint); border: 1px solid var(--line); }
   .band-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .8s var(--ease); }
-  .band-tile:hover img { transform: scale(1.06); }
+  .band:not(.grabbing) .band-tile:hover img { transform: scale(1.06); }
   .band-tile figcaption { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
 
   /* 상세: 위쪽은 차례로 올라오고, 화면 전환은 겹쳐 넘어간다 */
