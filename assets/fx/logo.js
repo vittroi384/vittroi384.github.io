@@ -1,6 +1,6 @@
 /* 첫 화면 3D 로고(assets/logo/hero-logo.js, three.js 포함 묶음)를 늦게 불러와 프로필 카드 아래 빈 자리에 띄운다.
    - 글을 가리지 않는다: 오른쪽 단(넓은 화면) 또는 프로필 카드 위(좁은 화면)에 자기 칸을 따로 둔다.
-   - 제자리에서 저절로 돈다: 전 → 학 → 수 → 학 → 전 반복. 화면 밖이거나 움직임 줄이기 설정이면 멈춘다.
+   - 제자리에서 2.5초마다 한 글자씩(한 바퀴 10초) 돈다: 전 → 학 → 수 → 학 → 전 반복. 누르면 바로 다음 글자로. 화면 밖이거나 움직임 줄이기 설정이면 멈춘다.
    - 불러오기 실패·WebGL 없음이면 칸을 만들지 않거나 조용히 뺀다. 화면 밝기 전환을 따른다. */
 (() => {
   const root = document.documentElement;
@@ -31,17 +31,27 @@
     }
   }
 
-  let logo = null, raf = 0, seen = true, t0 = performance.now();
+  let logo = null, raf = 0, seen = true;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const PERIOD = 10000; // 전 → 학 → 수 → 학 → 전 한 바퀴(ms)
+  const STEPS = [0, 0.5, 1, 0.5]; // 전 학 수 학
+  const HOLD = 2500, TURN = 1200; // 한 글자 간격, 도는 시간(ms). 4칸이라 한 바퀴 10초
+  let step = 0, from = 0, to = 0, t0 = 0, next = 0;
+  const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  function go(now) { // 다음 글자로 돌기 시작
+    step = (step + 1) % STEPS.length;
+    from = cur(now); to = STEPS[step]; t0 = now; next = now + HOLD;
+  }
+  const cur = now => from + (to - from) * ease(Math.min(1, (now - t0) / TURN));
   function tick(now) {
     raf = 0;
-    if (!logo || !seen || still.matches) return;
-    const x = ((now - t0) % PERIOD) / PERIOD; // 0..1
-    logo.setProgress(x < 0.5 ? x * 2 : 2 - x * 2);
+    if (!logo || !seen) return;
+    if (!still.matches && now >= next) go(now);
+    logo.setProgress(cur(now));
+    if (still.matches && now - t0 >= TURN) return; // 움직임 줄이기: 누른 뒤 한 번만 돌고 멈춤
     raf = requestAnimationFrame(tick);
   }
   const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  box.addEventListener('click', () => { if (!logo) return; go(performance.now()); run(); });
   const theme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
   const fail = () => { box.remove(); };
 
@@ -56,6 +66,7 @@
       } catch (e) { fail(); return; }
       box.classList.add('on');
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) run(); }).observe(box);
+      next = performance.now() + HOLD;
       run();
     };
     s.onerror = fail;

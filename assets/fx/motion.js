@@ -113,7 +113,7 @@
   $$('.flag .bul').forEach(markNumbers);
   $$('.flag .bul').forEach(b => watch(b, b));
 
-  /* ---------- 화면 띠: 모든 화면을 두 줄로 흘려 보낸다(꾸밈, 같은 화면은 각 프로젝트 안에도 있음) ---------- */
+  /* ---------- 화면 띠: 모든 화면을 두 줄로 옆으로 계속 흘려 보낸다(꾸밈, 같은 화면은 각 프로젝트 안에도 있음) ---------- */
   const DATA = window.PORTFOLIO;
   const shots = [];
   if (DATA) DATA.projects.forEach(p => p.images.slice(0, 3).forEach(im => { if (!/architecture|erd/i.test(im.src)) shots.push({ ...im, slug: p.slug, name: p.name }); }));
@@ -123,7 +123,7 @@
     band.setAttribute('aria-hidden', 'true');
     const half = Math.ceil(shots.length / 2);
     [shots.slice(0, half), shots.slice(half)].forEach((list, r) => {
-      const row = mk('div', 'band-row vt' + (r ? ' rev' : ''));
+      const row = mk('div', 'band-row' + (r ? ' rev' : ''));
       list.forEach(s => {
         const tile = mk('figure', 'band-tile');
         const img = mk('img'); img.src = s.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
@@ -132,6 +132,9 @@
         tile.addEventListener('click', () => { location.hash = '#/p/' + s.slug; });
         row.append(tile);
       });
+      // 끊김 없이 돌도록 같은 줄을 한 번 더 붙인다(두 번째 묶음은 읽기 도구에서 숨김)
+      [...row.children].forEach(t => { const c = t.cloneNode(true); c.addEventListener('click', () => t.click()); row.append(c); });
+      row.style.setProperty('--dur', (list.length * 6) + 's');
       band.append(row);
     });
     document.getElementById('company').after(band);
