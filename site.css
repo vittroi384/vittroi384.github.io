@@ -57,6 +57,22 @@ code {
 /* 긴 영문·주소·코드가 좁은 화면을 밀어내지 않게 */
 .d-body li, .d-body p, .d-body dd, .d-body strong, .pair, .dec, td, th, .d-meta dd, .d-one { overflow-wrap: anywhere; }
 ::selection { background: var(--ink); color: var(--paper); }
+/* 배경 빛(꾸밈): 파랑·보라·청록 빛 덩어리 셋이 천천히 떠다니고, 스크롤을 내릴수록 조금 위로 밀린다(--sp 는 motion.js). 움직임 줄이기면 멈춘 채로 둔다 */
+body::before {
+  content: ""; position: fixed; inset: -25vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(36vmax 28vmax at 30% 32%, color-mix(in srgb, var(--seal) 24%, transparent), transparent 70%),
+    radial-gradient(32vmax 26vmax at 74% 58%, color-mix(in srgb, #7C5CFF 16%, transparent), transparent 70%),
+    radial-gradient(30vmax 24vmax at 40% 80%, color-mix(in srgb, #22B8CF 13%, transparent), transparent 70%);
+  translate: 0 calc(var(--sp, 0) * -14vmax);
+  animation: glow-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes glow-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(6vmax, 4vmax, 0) rotate(8deg); }
+  100% { transform: translate3d(-5vmax, 7vmax, 0) rotate(-6deg); }
+}
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
 
 /* 머리줄 */
@@ -376,6 +392,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .way, .profile-body { padding: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; translate: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -608,5 +625,6 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 }
 @media print {
   .hero-logo, .sprog, .cur, .nav-ind, .band { display: none !important; }
+  body::before { display: none; }
   .rw .w { display: inline; }
 }

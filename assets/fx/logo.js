@@ -116,7 +116,7 @@
   }
   function load() {
     const s = document.createElement('script');
-    s.src = 'assets/logo/hero-logo.js?v=20261214e';
+    s.src = 'assets/logo/hero-logo.js?v=20261214f';
     s.async = true;
     s.onload = () => {
       try {
