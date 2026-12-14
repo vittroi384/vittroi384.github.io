@@ -1,6 +1,7 @@
 /* 첫 화면 3D 로고(assets/logo/hero-logo.js, three.js 포함 묶음)를 늦게 불러와 프로필 카드 아래 빈 자리에 띄운다.
    - 글을 가리지 않는다: 프로필 카드 아래(넓은 화면은 오른쪽 단)에 자기 칸을 따로 둔다. three.js 묶음은 칸이 화면에 들어올 때 불러온다.
-   - 제자리에서 2.5초마다 한 글자씩 시계 방향으로 돈다: 전 → 학 → 수 → 전 반복. 누르면 빠르게 다음 글자로. 화면 밖이거나 움직임 줄이기 설정이면 멈춘다.
+   - 제자리에서 2.5초마다 한 글자씩 시계 방향으로 돈다: 전 → 학 → 수 → 전 반복. 누르면 빠르게 다음 글자로.
+   - 잡고 끌면 어느 방향으로든 360도 돌려 볼 수 있다. 놓으면 조금 더 돌다가 잠시 뒤 앞모습으로 돌아온다. 화면 밖이거나 움직임 줄이기 설정이면 멈춘다.
    - 불러오기 실패·WebGL 없음이면 칸을 만들지 않거나 조용히 뺀다. 화면 밝기 전환을 따른다. */
 (() => {
   const root = document.documentElement;
@@ -43,16 +44,63 @@
     // 아직 돌던 중이면 남은 각도에 이어서 더한다
     step++; t0 = now; dur = quick ? QUICK : TURN; fast = !!quick; next = now + HOLD;
   }
+  // 끌어서 돌리기: oy 좌우, ox 위아래(라디안). 놓은 뒤 관성으로 돌다가 BACK 뒤 가장 가까운 앞모습으로 돌아온다
+  const TAU = Math.PI * 2, PER_PX = 0.012, BACK = 1500;
+  let oy = 0, ox = 0, vy = 0, vx = 0, drag = null, freeAt = 0, last = 0;
+  const near = a => Math.round(a / TAU) * TAU;
+  const settled = () => !drag && Math.abs(oy - near(oy)) < 0.002 && Math.abs(ox - near(ox)) < 0.002 && Math.abs(vy) + Math.abs(vx) < 0.001;
+  function orbit(now) {
+    const dt = Math.min(50, now - (last || now)); last = now;
+    if (drag) return;
+    oy += vy * dt; ox += vx * dt;
+    const f = Math.pow(0.994, dt); vy *= f; vx *= f;
+    if (now - freeAt > BACK) {
+      const k = 1 - Math.pow(0.992, dt);
+      oy += (near(oy) - oy) * k; ox += (near(ox) - ox) * k;
+      if (settled()) { oy = ox = vy = vx = 0; }
+    }
+  }
   function tick(now) {
     raf = 0;
     if (!logo || !seen) return;
+    orbit(now);
+    const busy = !settled();
+    if (busy) next = Math.max(next, now + HOLD); // 돌려 보는 동안은 글자 넘김을 쉰다
     if (!still.matches && now >= next) go(now, false);
     logo.setAngle(cur(now), fast);
-    if (still.matches && now - t0 >= dur) return; // 움직임 줄이기: 누른 뒤 한 번만 돌고 멈춤
+    logo.setOrbit(oy, ox);
+    if (still.matches && !busy && now - t0 >= dur) return; // 움직임 줄이기: 손으로 돌릴 때만 움직임
     raf = requestAnimationFrame(tick);
   }
-  const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  box.addEventListener('click', () => { if (!logo) return; go(performance.now(), true); run(); });
+  const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  box.addEventListener('pointerdown', e => {
+    if (!logo || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false };
+    vy = vx = 0;
+    box.setPointerCapture(e.pointerId);
+    box.classList.add('grabbing');
+    run();
+  });
+  box.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const now = performance.now(), dx = e.clientX - drag.x, dy = e.clientY - drag.y, dt = Math.max(1, now - drag.t);
+    if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true;
+    oy += dx * PER_PX; ox += dy * PER_PX;
+    vy = (dx * PER_PX) / dt; vx = (dy * PER_PX) / dt;
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+  });
+  const end = e => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    box.classList.remove('grabbing');
+    const now = performance.now();
+    if (now - d.t > 80) vy = vx = 0; // 멈춘 채로 놓으면 관성 없음
+    freeAt = now;
+    if (!d.moved && e.type === 'pointerup') go(now, true); // 끌지 않고 누르기만 하면 다음 글자로
+    run();
+  };
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
   const theme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
   const fail = () => { box.remove(); };
 
@@ -68,7 +116,7 @@
   }
   function load() {
     const s = document.createElement('script');
-    s.src = 'assets/logo/hero-logo.js?v=20261214d';
+    s.src = 'assets/logo/hero-logo.js?v=20261214e';
     s.async = true;
     s.onload = () => {
       try {
