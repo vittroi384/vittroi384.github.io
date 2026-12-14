@@ -483,12 +483,12 @@ window.PORTFOLIO = {
    ],
    "images": [
     {
-     "src": "assets/bid-v4-notices.png",
-     "cap": "공고 목록, 회사 관련만 기본·강원제한·소액수의·강원교육 표시"
-    },
-    {
      "src": "assets/bid-v4-login.gif",
      "cap": "로그인, three.js 3D 장면"
+    },
+    {
+     "src": "assets/bid-v4-notices.png",
+     "cap": "공고 목록, 회사 관련만 기본·강원제한·소액수의·강원교육 표시"
     },
     {
      "src": "assets/bid-v4-detail.png",
