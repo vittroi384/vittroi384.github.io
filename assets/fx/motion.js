@@ -28,44 +28,6 @@
     el.classList.add('rw');
   }
 
-  /* ---------- 숫자가 0부터 올라가게(단위가 붙은 숫자만) ---------- */
-  const NUM = /\d{1,3}(?:,\d{3})+|\d+(?=\s?(?:건|개|명|곳|분|%|ms|요청))/g;
-  const counters = new Set();
-  function markNumbers(el) {
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(n => {
-      const t = n.nodeValue; NUM.lastIndex = 0;
-      if (!NUM.test(t)) return;
-      NUM.lastIndex = 0;
-      const frag = document.createDocumentFragment(); let at = 0, m;
-      while ((m = NUM.exec(t))) {
-        if (/[v.]$/.test(t.slice(0, m.index))) continue;
-        frag.append(t.slice(at, m.index));
-        const s = mk('span', 'cnt'); s.textContent = m[0]; s.dataset.to = m[0];
-        frag.append(s); at = m.index + m[0].length;
-      }
-      frag.append(t.slice(at));
-      n.replaceWith(frag);
-    });
-  }
-  function count(el) {
-    $$('.cnt', el).forEach(s => {
-      const to = s.dataset.to, n = +to.replace(/,/g, ''), comma = to.includes(',');
-      if (n < 2) return;
-      const job = { s, to, done: false };
-      counters.add(job);
-      const t0 = performance.now(), dur = 1300 + Math.min(900, n / 40);
-      const step = now => {
-        if (job.done) return;
-        const k = clamp((now - t0) / dur), v = Math.round(n * (1 - Math.pow(1 - k, 4)));
-        s.textContent = comma ? v.toLocaleString('en-US') : String(v);
-        if (k < 1) requestAnimationFrame(step); else { s.textContent = to; job.done = true; counters.delete(job); }
-      };
-      requestAnimationFrame(step);
-    });
-  }
-
   /* ---------- 나타나기 ---------- */
   // 잘라 낸(clip-path) 요소는 교차 판정이 안 되므로 부모를 대신 지켜본다
   const targets = new Map();
@@ -76,7 +38,6 @@
       io.unobserve(e.target);
       (targets.get(e.target) || []).forEach(el => {
         el.classList.add('in');
-        if (el.querySelector('.cnt')) count(el);
         // 다 나타난 뒤에는 원래 스타일(마우스 올림 효과 등)로 돌려놓는다
         if (el.classList.contains('rv')) setTimeout(() => el.classList.remove('rv', 'rv-wipe', 'rv-side', 'in'), 1700 + (+el.style.getPropertyValue('--i') || 0) * 90);
       });
@@ -105,13 +66,10 @@
   $$('.sec > .wrap > h2').forEach(watchWords);
   $$('.sec-lead, .sub').forEach(el => reveal([el]));
   reveal($$('.way'));
-  $$('.way').forEach(markNumbers);
   reveal($$('#companyRows .row')); reveal($$('#personalRows .row'));
   reveal($$('.row-thumb'), 'wipe');
   reveal($$('.time > li'), 'side');
   reveal($$('.certs li')); reveal($$('.skills > div')); reveal($$('.contact-list li'), 'side');
-  $$('.flag .bul').forEach(markNumbers);
-  $$('.flag .bul').forEach(b => watch(b, b));
 
   /* ---------- 화면 띠: 모든 화면을 두 줄로 옆으로 계속 흘려 보낸다(꾸밈, 같은 화면은 각 프로젝트 안에도 있음) ---------- */
   const DATA = window.PORTFOLIO;
@@ -255,9 +213,8 @@
     addEventListener('pointerup', () => ring.classList.remove('down'));
   }
 
-  /* ---------- 인쇄: 숨겨진 것·세는 중인 숫자를 다 끝낸다 ---------- */
+  /* ---------- 인쇄: 숨겨진 것을 다 보이게 ---------- */
   addEventListener('beforeprint', () => {
-    counters.forEach(j => { j.done = true; j.s.textContent = j.to; }); counters.clear();
     $$('.rv, .rw').forEach(el => el.classList.add('in'));
   });
 })();

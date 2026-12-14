@@ -6,6 +6,15 @@ const el = (tag, cls, text) => {
   if (text != null) e.textContent = text;
   return e;
 };
+// 원문의 `코드` 표기를 <code>로. 글자는 textContent 로만 넣는다(HTML로 해석하지 않음)
+const rich = (tag, cls, text) => {
+  const e = el(tag, cls);
+  String(text ?? '').split(/`([^`]+)`/).forEach((part, i) => {
+    if (!part) return;
+    e.append(i % 2 ? el('code', null, part) : part);
+  });
+  return e;
+};
 const kindName = p => { const k = DATA.kinds.find(k => k.id === p.kind); return k.org ? `${k.name}, ${k.org}` : k.name; };
 const bySlug = slug => DATA.projects.find(p => p.slug === slug);
 
@@ -35,7 +44,7 @@ lb.addEventListener('keydown', e => {
 });
 
 /* ---------- 화면 묶음: 큰 화면 하나 + 작은 화면 고르기 ---------- */
-function gallery(images) {
+function gallery(images, lazy) {
   const box = el('div', 'gal');
   if (!images.length) return box;
   const frame = el('div', 'gal-frame');
@@ -56,6 +65,8 @@ function gallery(images) {
     b.setAttribute('aria-label', `${im.cap} 크게 보기`);
     const img = el('img');
     img.alt = im.cap;
+    img.decoding = 'async';
+    if (lazy) img.loading = 'lazy';
     b.append(img);
     b.addEventListener('click', () => lbOpen(images, i));
     frame.append(b);
@@ -65,7 +76,7 @@ function gallery(images) {
     s.type = 'button';
     s.setAttribute('aria-label', im.cap);
     const t = el('img');
-    t.src = im.src; t.alt = ''; t.loading = 'lazy';
+    t.src = im.src; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async';
     s.append(t);
     s.addEventListener('click', () => show(i));
     s.addEventListener('mouseenter', () => show(i));
@@ -81,7 +92,7 @@ function gallery(images) {
 const bullets = items => {
   const ul = el('ul', 'bul');
   items.forEach(it => {
-    const li = el('li', null, typeof it === 'string' ? it : it.text);
+    const li = rich('li', null, typeof it === 'string' ? it : it.text);
     if (it.sub && it.sub.length) li.append(bullets(it.sub));
     ul.append(li);
   });
@@ -92,7 +103,7 @@ const kv = pairs => {
   pairs.forEach(([k, v]) => {
     if (!v) return;
     const row = el('div');
-    row.append(el('dt', null, k), el('dd', null, v));
+    row.append(el('dt', null, k), rich('dd', null, v));
     dl.append(row);
   });
   return dl;
@@ -102,7 +113,7 @@ const kv = pairs => {
 const flagList = $('#flagList');
 DATA.projects.filter(p => p.flagship).forEach(p => {
   const a = el('article', 'flag');
-  const g = gallery(p.images.slice(0, 6));
+  const g = gallery(p.images.slice(0, 6), true);
   g.classList.add('flag-gal');
   const t = el('div');
   t.append(el('h3', null, p.name), el('p', 'flag-one', p.one), kv([['문제', p.problem], ['해결', p.solution]]));
@@ -118,17 +129,16 @@ DATA.projects.filter(p => p.flagship).forEach(p => {
 function row(p) {
   const a = el('a', 'row');
   a.href = `#/p/${p.slug}`;
-  const th = el('div', 'row-thumb');
-  if (p.images.length) {
-    const im = el('img');
-    im.src = p.images[0].src; im.alt = '';
-    th.append(im);
-  } else {
-    th.textContent = p.name.slice(0, 3);
-  }
   const t = el('div');
   t.append(el('h3', null, p.name), el('p', null, p.one), kv([['문제', p.problem], ['해결', p.solution]]));
-  a.append(th, t);
+  if (p.images.length) {
+    const th = el('div', 'row-thumb');
+    const im = el('img');
+    im.src = p.images[0].src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    th.append(im);
+    a.append(th);
+  } else a.classList.add('row-text'); // 화면이 없는 프로젝트는 글만
+  a.append(t);
   return a;
 }
 DATA.projects.filter(p => p.kind === 'company' && !p.flagship).forEach(p => $('#companyRows').append(row(p)));
@@ -137,7 +147,7 @@ DATA.projects.filter(p => p.kind === 'personal').forEach(p => $('#personalRows')
 /* ---------- 상세 ---------- */
 const home = $('#home'), detail = $('#detail');
 function block(b) {
-  if (b.t === 'p') return el('p', null, b.text);
+  if (b.t === 'p') return rich('p', null, b.text);
   if (b.t === 'h') return el('h3', null, b.text);
   if (b.t === 'list') return bullets(b.items);
   if (b.t === 'pairs') {
@@ -155,8 +165,8 @@ function block(b) {
     b.items.forEach(it => {
       const d = el('div');
       const r = el('div');
-      r.append(el('strong', null, it.title));
-      if (it.why) r.append(el('p', null, it.why));
+      r.append(rich('strong', null, it.title));
+      if (it.why) r.append(rich('p', null, it.why));
       d.append(el('span', 'dec-area', it.area || ''), r);
       box.append(d);
     });
@@ -172,7 +182,9 @@ function renderDetail(p) {
   const kind = el('span', p.kind === 'company' ? 'kind co' : 'kind', kindName(p));
   const kindLine = el('p', 'd-kind');
   kindLine.append(kind);
-  top.append(back, kindLine, el('h1', null, p.title || p.name), el('p', 'd-one', p.summary || p.one));
+  const h1 = el('h1', null, p.title || p.name);
+  h1.tabIndex = -1;
+  top.append(back, kindLine, h1, rich('p', 'd-one', p.summary || p.one));
 
   const grid = el('div', 'd-grid');
   const side = el('div');
@@ -268,7 +280,10 @@ function applyRoute() {
     inDetail = true;
     renderDetail(p);
     home.hidden = true; detail.hidden = false;
+    navLinks.forEach(a => a.classList.remove('on'));
     scrollTo({ top: 0, behavior: 'instant' });
+    // 화면 읽기 도구·키보드가 새 내용의 제목부터 시작하게
+    detail.querySelector('h1').focus({ preventScroll: true });
     document.dispatchEvent(new Event('pf:detail'));
     return;
   }
@@ -290,13 +305,24 @@ function applyTheme(t) {
   root.dataset.theme = t;
   themeBtn.textContent = t === 'dark' ? '밝은 화면' : '어두운 화면';
 }
-applyTheme(localStorage.getItem('theme') || 'light');
+// 저장한 선택이 없으면 기기 설정(밝게/어둡게)을 따른다
+const osDark = matchMedia('(prefers-color-scheme: dark)');
+applyTheme(localStorage.getItem('theme') || (osDark.matches ? 'dark' : 'light'));
+osDark.addEventListener('change', e => { if (!localStorage.getItem('theme')) applyTheme(e.matches ? 'dark' : 'light'); });
 themeBtn.addEventListener('click', () => {
   const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('theme', t);
   applyTheme(t);
 });
 $('#pdfBtn').addEventListener('click', () => window.print());
+// 본문으로 건너뛰기: 지금 보이는 본문(첫 화면 또는 상세)으로 초점을 옮긴다. 주소(#/p/...)는 바꾸지 않는다
+$('.skip').addEventListener('click', e => {
+  e.preventDefault();
+  const m = home.hidden ? detail : home;
+  m.tabIndex = -1;
+  m.focus({ preventScroll: true });
+  m.scrollIntoView();
+});
 addEventListener('beforeprint', () => {
   document.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
 });

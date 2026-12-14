@@ -1,5 +1,5 @@
 /* 첫 화면 3D 로고(assets/logo/hero-logo.js, three.js 포함 묶음)를 늦게 불러와 프로필 카드 아래 빈 자리에 띄운다.
-   - 글을 가리지 않는다: 오른쪽 단(넓은 화면) 또는 프로필 카드 위(좁은 화면)에 자기 칸을 따로 둔다.
+   - 글을 가리지 않는다: 프로필 카드 아래(넓은 화면은 오른쪽 단)에 자기 칸을 따로 둔다. three.js 묶음은 칸이 화면에 들어올 때 불러온다.
    - 제자리에서 2.5초마다 한 글자씩(한 바퀴 10초) 돈다: 전 → 학 → 수 → 학 → 전 반복. 누르면 바로 다음 글자로. 화면 밖이거나 움직임 줄이기 설정이면 멈춘다.
    - 불러오기 실패·WebGL 없음이면 칸을 만들지 않거나 조용히 뺀다. 화면 밝기 전환을 따른다. */
 (() => {
@@ -17,16 +17,15 @@
   const canvas = document.createElement('canvas');
   box.append(canvas);
 
-  // 넓은 화면: 카드 아래, 좁은 화면: 카드 위
+  // 넓은 화면·좁은 화면 모두 카드 아래(좁은 화면에서는 소개 카드를 먼저 보여 준다)
   function place() {
+    if (box.previousElementSibling !== profile) profile.after(box);
     if (wide.matches) {
-      if (box.previousElementSibling !== profile) profile.after(box);
       // 첫 화면에서 카드 아래 남는 높이에 맞춘다
       const top = side.parentElement.getBoundingClientRect().top + scrollY;
       const room = innerHeight - top - 16 - profile.offsetHeight - 16;
       box.style.height = Math.max(200, Math.min(300, room)) + 'px';
     } else {
-      if (box.nextElementSibling !== profile) profile.before(box);
       box.style.height = '';
     }
   }
@@ -55,8 +54,17 @@
   const theme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
   const fail = () => { box.remove(); };
 
+  // 칸을 먼저 놓고, 칸이 화면에 들어올 때 처음 한 번만 three.js 묶음을 불러온다
   function start() {
     place();
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      load();
+    }, { rootMargin: '200px 0px' });
+    near.observe(box);
+  }
+  function load() {
     const s = document.createElement('script');
     s.src = 'assets/logo/hero-logo.js';
     s.async = true;
