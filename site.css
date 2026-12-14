@@ -68,6 +68,7 @@ body::before {
   animation: glow-drift 32s ease-in-out infinite alternate;
   will-change: transform;
 }
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 @keyframes glow-drift {
   0% { transform: translate3d(0, 0, 0) rotate(0deg); }
   50% { transform: translate3d(6vmax, 4vmax, 0) rotate(8deg); }
@@ -625,6 +626,6 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 }
 @media print {
   .hero-logo, .sprog, .cur, .nav-ind, .band { display: none !important; }
-  body::before { display: none; }
+  body::before, .sky { display: none !important; }
   .rw .w { display: inline; }
 }
