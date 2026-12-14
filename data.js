@@ -487,6 +487,10 @@ window.PORTFOLIO = {
      "cap": "공고 목록, 회사 관련만 기본·강원제한·소액수의·강원교육 표시"
     },
     {
+     "src": "assets/bid-v4-login.gif",
+     "cap": "로그인, three.js 3D 장면"
+    },
+    {
      "src": "assets/bid-v4-detail.png",
      "cap": "공고 상세, 마감·첨부·같은 공고 다른 출처와 영업 진행(영업 기록은 예시 데이터)"
     },
@@ -505,6 +509,18 @@ window.PORTFOLIO = {
     {
      "src": "assets/bid-v4-mobile.png",
      "cap": "모바일 공고 목록"
+    },
+    {
+     "src": "assets/bid-v4-architecture.png",
+     "cap": "시스템 아키텍처"
+    },
+    {
+     "src": "assets/bid-v4-erd.png",
+     "cap": "데이터 모델(ERD)"
+    },
+    {
+     "src": "assets/bid-v4-flow.png",
+     "cap": "수집 데이터 흐름"
     },
     {
      "src": "assets/bid-1.png",
@@ -543,9 +559,9 @@ window.PORTFOLIO = {
       {
        "t": "list",
        "items": [
-        "공공데이터포털 API: 나라장터 입찰·사전규격·낙찰, 보조금24, 국고보조 공모, K-Startup",
-        "기업마당 · KOCCA API",
-        "게시판(robots 확인, 사이트당 1초 간격): 과기정통부, 강원도청, 강원테크노파크, 강원 교육지원청",
+        "공공데이터포털 API: 나라장터 입찰·사전규격·낙찰, 기업마당, 보조금24, 국고보조 공모, K-Startup, 과기정통부",
+        "KOCCA API(별도 키)",
+        "게시판·RSS(robots 확인, 사이트당 1초 간격): 강원도청, 강원테크노파크, 강원 교육지원청",
         "출처마다 따로 실행·기록, 실패한 출처는 다음 실행에서 그 구간만 다시 받음"
        ]
       },

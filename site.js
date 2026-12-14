@@ -75,6 +75,7 @@ function gallery(images) {
   box.append(frame, cap);
   if (images.length > 1) box.append(thumbs);
   show(0);
+  box.show = show; box.count = images.length; // 스크롤로 화면을 넘길 때 씀(assets/fx/motion.js)
   return box;
 }
 
@@ -255,6 +256,12 @@ addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 8),
 
 let homeY = 0, inDetail = false;
 function route() {
+  // 화면 전환 효과: 움직임 효과를 켠 경우(html.fx)에만
+  if (document.startViewTransition && document.documentElement.classList.contains('fx') && (inDetail || location.hash.startsWith('#/p/'))) {
+    document.startViewTransition(applyRoute);
+  } else applyRoute();
+}
+function applyRoute() {
   const h = location.hash;
   const p = h.startsWith('#/p/') ? bySlug(h.slice(4)) : null;
   if (p) {
@@ -263,6 +270,7 @@ function route() {
     renderDetail(p);
     home.hidden = true; detail.hidden = false;
     scrollTo({ top: 0, behavior: 'instant' });
+    document.dispatchEvent(new Event('pf:detail'));
     return;
   }
   if (inDetail) {
