@@ -3164,6 +3164,214 @@ window.PORTFOLIO = {
    ]
   },
   {
+   "slug": "charvar",
+   "id": "43ab103be8eb818eb2e8e1eb6c2ad973",
+   "name": "캐릭터 변주 로컬 이미지·영상 생성기",
+   "one": "그림 한 장으로 같은 캐릭터의 포즈·그림체를 바꾸는 데스크톱 도구, 모델은 전부 로컬 GPU(8GB)에서 실행",
+   "problem": "편집 모델은 작가 그림체를 모르고 그림체 모델은 자세를 못 바꿈",
+   "solution": "태거로 그림을 읽고 작가 태그 + ControlNet으로 다시 그리는 역할 분리",
+   "facts": [
+    "포즈 1장 64~75초 → 45~57초(노드별 측정 후 단계 조정)",
+    "생성 모드 7가지, LoRA 학습, 영상(Wan 2.2), 외부 API 없음"
+   ],
+   "kind": "personal",
+   "title": "캐릭터 변주 — 그림 한 장으로 포즈·그림체를 바꾸는 로컬 이미지·영상 생성기",
+   "summary": "캐릭터 그림 한 장으로 포즈·표정·구도를 바꾸고 작가 그림체로 다시 그리는 데스크톱 도구. 생성은 ComfyUI, 작업 흐름 조립·프로세스 감시·요청 검사는 직접 만든 파이썬 서버. LoRA 학습과 짧은 영상까지, 모델은 전부 로컬 GPU(8GB)에서 실행.",
+   "role": "화면·서버 설계 → ComfyUI 작업 흐름 조립(모드 7가지) → 프로세스 감시·자동 재시작 → 품질 단계 측정·최적화 → LoRA 학습·영상 연결 → 구조 문서",
+   "people": "",
+   "status": "개인 PC 로컬 전용(RTX 5060 8GB · RAM 32GB, 외부 API·요금 없음). 2026.11~12 개발",
+   "stack": [
+    "Python",
+    "PyTorch",
+    "ComfyUI",
+    "Qwen-Image",
+    "FLUX.2",
+    "SDXL",
+    "ControlNet",
+    "LoRA",
+    "Wan 2.2",
+    "llama.cpp"
+   ],
+   "images": [
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/mango-koda-shorts/main/docs/images/logo.png",
+     "cap": "로컬 생성 그림, Mango & Koda 캐릭터 로고"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/character-variants-public/main/docs/diagrams/01-system.png",
+     "cap": "시스템 아키텍처, 브라우저, 파이썬 서버, ComfyUI, 로컬 모델"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/character-variants-public/main/docs/diagrams/03-generate-flow.png",
+     "cap": "생성 흐름, 모드 7가지의 단계와 품질 단계"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/character-variants-public/main/docs/diagrams/02-data-model.png",
+     "cap": "데이터 모델, 화면 상태, 생성 요청, 그래프, 결과 PNG"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/character-variants-public/main/docs/diagrams/04-screen-flow.png",
+     "cap": "화면 흐름도, 화면 세 장과 메인 위 창 넷"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/vittroi384/character-variants-public/main/docs/diagrams/05-train-video.png",
+     "cap": "학습·영상 흐름, 내 캐릭터 학습 5단계, 영상 5단계"
+    }
+   ],
+   "sections": [
+    {
+     "h": "개요",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "편집 모델은 작가 그림체를 모르고, 그림체 모델은 자세를 못 바꾼다. 그래서 태거로 그림을 읽고 작가 태그 + ControlNet으로 다시 그리는 식으로 모델의 역할을 나눴다. 생성은 ComfyUI가 맡고, 작업 흐름 조립·프로세스 감시·요청 검사는 직접 만든 파이썬 서버가 맡는다. 모델은 전부 8GB 그래픽카드에서 돈다."
+      }
+     ]
+    },
+    {
+     "h": "주요 기능",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "포즈·표정: Qwen-Image 2.1 Edit / FLUX.2 klein 9B로 같은 캐릭터의 자세·표정·구도 편집, 비율을 고르면 새 장면으로 그림",
+        "그림체 바꾸기: WD14 태거가 그림을 태그로 읽고 작가 태그를 더해 canny ControlNet으로 윤곽을 잡은 채 SDXL이 다시 그림",
+        "품질 단계: 업스케일 후 낮은 강도로 다시 그리기, 얼굴·손 검출 후 확대해 다시 그리기",
+        "부분 고침·배경 지우기: 칠한 곳만 다시 그림, BiRefNet 마스크로 투명 PNG",
+        "내 캐릭터 학습: 그림 한 장 + 이름으로 학습 그림·캡션 자동 생성 → LoRA 학습 → 새로 그리기에서 골라 쓰기",
+        "영상: 장면 그림 + 동작 글 → Wan 2.2 I2V, 대사가 있으면 InfiniteTalk로 입 모양 맞춤",
+        "한글 → 영어 번역: 로컬 언어 모델(llama.cpp, CPU)이 태그·지시문으로 바꿔 미리 보여 줌, 번역할 때만 켬"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "구조",
+     "blocks": [
+      {
+       "t": "h",
+       "text": "흐름"
+      },
+      {
+       "t": "list",
+       "items": [
+        "브라우저(HTML 3장)는 설정만 보냄 → 파이썬 서버가 입력 확인·요청 검사·작업 흐름 JSON 조립 → ComfyUI가 로컬 GPU에서 생성 → 생성 설정을 PNG 안에 저장 → 결과 카드에서 같은 설정 불러오기"
+       ]
+      },
+      {
+       "t": "h",
+       "text": "운영 방식"
+      },
+      {
+       "t": "list",
+       "items": [
+        "서버가 딸린 프로세스를 소유: 윈도우 Job Object로 묶어 서버가 어떻게 꺼져도 남는 프로세스가 없음. ComfyUI가 죽으면 5초 뒤 다시 켜고, 90초 안에 3번 죽으면 멈춤",
+        "한 번에 하나: 그리기·영상·학습이 겹치면 409로 거절, 학습 중엔 ComfyUI를 꺼서 그래픽카드 메모리를 학습에 줌",
+        "다른 프로젝트와 그래픽카드 공유: 잠금 파일로 서로 기다림"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "설계 결정",
+     "blocks": [
+      {
+       "t": "dec",
+       "items": [
+        {
+         "area": "모델",
+         "title": "편집은 Qwen·FLUX.2, 그림체는 SDXL",
+         "why": "편집 모델은 작가 이름을 넣어도 변화가 없고, 태그로 학습한 SDXL 계열은 작가 태그가 먹힘"
+        },
+        {
+         "area": "최적화",
+         "title": "감 대신 노드별 시간 측정",
+         "why": "같은 시드로 비교해 품질 차이 없이 줄일 수 있는 단계만 줄임"
+        },
+        {
+         "area": "실행",
+         "title": "모든 프로세스를 창 없이 실행",
+         "why": "콘솔 창을 클릭하면 선택 모드로 출력이 멈추고 프로그램도 멈춤"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": "문제와 해결",
+     "blocks": [
+      {
+       "t": "pairs",
+       "items": [
+        {
+         "tag": "인코딩",
+         "problem": "추가 노드 로그의 특수 문자가 cp949 콘솔 출력에서 예외를 내 ComfyUI 작업 스레드가 죽음",
+         "solution": "출력 인코딩을 UTF-8로 강제"
+        },
+        {
+         "tag": "실행",
+         "problem": "배치 파일의 한글 경로가 깨져 더블클릭 실행 때 ComfyUI가 바로 꺼짐",
+         "solution": "저장 위치를 파이썬 실행기에서 지정"
+        },
+        {
+         "tag": "프로세스",
+         "problem": "서버가 비정상 종료되면 ComfyUI가 남고 서버가 두 개 뜸",
+         "solution": "Job Object로 묶고 포트 재사용을 꺼서 하나만 뜨게 함"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": "숫자",
+     "blocks": [
+      {
+       "t": "list",
+       "items": [
+        "포즈 1장(다듬기·얼굴손 포함) 64~75초 → 45~57초",
+        "다듬기 단계 27초 → 13초, 얼굴·손 각 10초 → 6초, 그림체 바꾸기 17초 → 13초",
+        "SageAttention 장당 2~3초(3~7%): 연산 단독은 4.3배지만 8GB에서는 가중치 이동 시간이 더 큼",
+        "생성 모드 7가지, API 22개, 외부 API 0원"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "회고",
+     "blocks": [
+      {
+       "t": "h",
+       "text": "좋았던 점"
+      },
+      {
+       "t": "list",
+       "items": [
+        "모델 하나로 다 하려 하지 않고 편집 모델·그림체 모델·태거의 역할을 나누니 결과가 안정됐다",
+        "노드별로 시간을 재고 같은 시드로 비교해서 품질 손실 없이 30% 가까이 줄였다"
+       ]
+      },
+      {
+       "t": "h",
+       "text": "아쉬운 점"
+      },
+      {
+       "t": "list",
+       "items": [
+        "8GB에서는 장당 45~75초로 여전히 느리다",
+        "원본 비율 편집은 카메라 연출 지시가 잘 먹히지 않는다"
+       ]
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "label": "GitHub 저장소",
+     "url": "https://github.com/vittroi384/character-variants-public"
+    }
+   ]
+  },
+  {
    "slug": "kosha",
    "id": "361b103be8eb80999efbc1e7d873fd97",
    "name": "KOSHA 작업환경 종합관리 플랫폼 (공공 SI)",
