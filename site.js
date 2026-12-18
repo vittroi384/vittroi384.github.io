@@ -111,6 +111,8 @@ const kv = pairs => {
 
 /* ---------- 대표 프로젝트 ---------- */
 const flagList = $('#flagList');
+// index.html 에 미리 적어 둔 글(자바스크립트 없이 읽는 도구용, build-data.mjs)은 지우고 다시 그림
+['#flagList', '#companyRows', '#personalRows'].forEach(s => { $(s).textContent = ''; });
 DATA.projects.filter(p => p.flagship).forEach(p => {
   const a = el('article', 'flag');
   const g = gallery(p.images.slice(0, 6), true);
