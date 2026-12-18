@@ -47,7 +47,12 @@ window.PORTFOLIO = {
     "React",
     "PostgreSQL",
     "Docker",
-    "Linux"
+    "Linux",
+    "Drizzle",
+    "AWS",
+    "Caddy",
+    "Data Visualization",
+    "Recharts"
    ],
    "images": [
     {
@@ -480,7 +485,18 @@ window.PORTFOLIO = {
     "AWS EC2",
     "Grafana",
     "Google Apps Script",
-    "Looker Studio"
+    "Looker Studio",
+    "Spring Security",
+    "Testcontainers",
+    "Linux",
+    "Caddy",
+    "Micrometer",
+    "VictoriaMetrics",
+    "AX (AI 전환)",
+    "LLM-as-a-Judge",
+    "Tesseract OCR",
+    "ERD",
+    "Data Visualization"
    ],
    "images": [
     {
@@ -877,7 +893,9 @@ window.PORTFOLIO = {
     "css",
     "Supabase",
     "PostgreSQL",
-    "REST API"
+    "REST API",
+    "Vercel",
+    "Data Visualization"
    ],
    "images": [
     {
@@ -1175,7 +1193,11 @@ window.PORTFOLIO = {
     "Gemini",
     "Firestore",
     "REST API",
-    "JavaScript"
+    "JavaScript",
+    "Cloud Run",
+    "AX (AI 전환)",
+    "RAG",
+    "Vertex AI Search"
    ],
    "images": [
     {
@@ -1415,7 +1437,9 @@ window.PORTFOLIO = {
     "PostgreSQL",
     "Docker",
     "GitHub Actions",
-    "REST API"
+    "REST API",
+    "NestJS",
+    "TypeORM"
    ],
    "images": [
     {
@@ -1593,7 +1617,9 @@ window.PORTFOLIO = {
     "Docker",
     "OCI",
     "GitHub Actions",
-    "Linux"
+    "Linux",
+    "Caddy",
+    "Cloudflare"
    ],
    "images": [
     {
@@ -1846,7 +1872,14 @@ window.PORTFOLIO = {
     "Docker",
     "OCI",
     "GitHub Actions",
-    "Linux"
+    "Linux",
+    "WebAssembly",
+    "VictoriaMetrics",
+    "VictoriaLogs",
+    "Grafana",
+    "Alertmanager",
+    "Cloudflare",
+    "Data Visualization"
    ],
    "images": [
     {
@@ -2934,7 +2967,18 @@ window.PORTFOLIO = {
     "Python",
     "FastAPI",
     "SQLite",
-    "ffmpeg"
+    "ffmpeg",
+    "REST API",
+    "Claude API",
+    "LLM-as-a-Judge",
+    "Local AI (GPU)",
+    "ComfyUI",
+    "Wan 2.2",
+    "Qwen-Image",
+    "Chatterbox TTS",
+    "Real-ESRGAN",
+    "RIFE",
+    "YouTube Data API"
    ],
    "images": [
     {
@@ -3190,7 +3234,10 @@ window.PORTFOLIO = {
     "ControlNet",
     "LoRA",
     "Wan 2.2",
-    "llama.cpp"
+    "llama.cpp",
+    "Local AI (GPU)",
+    "InfiniteTalk",
+    "REST API"
    ],
    "images": [
     {
@@ -4201,7 +4248,9 @@ window.PORTFOLIO = {
     "ETL",
     "Telegram Bot API",
     "GitHub Actions",
-    "Linux"
+    "Linux",
+    "Data Visualization",
+    "matplotlib"
    ],
    "images": [
     {
