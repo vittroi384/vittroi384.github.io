@@ -1853,7 +1853,7 @@ window.PORTFOLIO = {
    "slug": "localconvert",
    "id": "40fb103be8eb819da6e0d6feb8951c09",
    "name": "LocalConvert",
-   "one": "파일을 서버로 보내지 않고 브라우저 안에서 변환하는 10개 언어 공개 서비스",
+   "one": "파일을 서버로 보내지 않고 브라우저 안에서 변환하는 10개 언어 웹서비스(현재 비공개)",
    "problem": "5000만 화소 사진 압축에 57.9초·3.8GB",
    "solution": "워커 풀 메모리 예산, 디코딩하면서 줄이기로 12.7초·2.3GB",
    "facts": [
@@ -1862,10 +1862,10 @@ window.PORTFOLIO = {
    ],
    "kind": "personal",
    "title": "LocalConvert — 파일을 서버로 보내지 않는 브라우저 변환기 (10개 언어 서비스)",
-   "summary": "사진·PDF·엑셀·영상을 브라우저 탭 안(Web Worker + WebAssembly)에서 변환하는 공개 웹서비스. 업로드 0바이트, SSIM 기반 스마트 압축, 10개 언어 SSG 280페이지 + 스트리밍 SSR, VictoriaMetrics·Alertmanager 운영 모니터링. Oracle Cloud에서 Docker Compose로 운영.",
+   "summary": "사진·PDF·엑셀·영상을 브라우저 탭 안(Web Worker + WebAssembly)에서 변환하는 웹서비스(현재 비공개). 업로드 0바이트, SSIM 기반 스마트 압축, 10개 언어 SSG 280페이지 + 스트리밍 SSR, VictoriaMetrics·Alertmanager 운영 모니터링. Oracle Cloud에 Docker Compose로 배포.",
    "role": "변환 엔진(워커 풀·WASM 코덱·플러그인 계약) → SSIM 직접 구현·스마트 압축 탐색 알고리즘(v1→v6) → 큰 파일 메모리 예산·PDF 병렬 압축 → 10개 언어 SSG + 스트리밍 SSR + nginx 캐시 → 익명 통계·VictoriaMetrics·Alertmanager 알림·SLO → 보안·접근성 점검 → Docker Compose로 OCI 배포.",
    "people": "",
-   "status": "2026.11 convert.getqrmaker.com 공개(Oracle Cloud VM, Docker Compose, HTTPS는 Cloudflare). 단위 243 + 브라우저 E2E 250(4개 환경) + 운영 경로 31항목, CI 통과",
+   "status": "현재 비공개(2026.11 Oracle Cloud VM에 Docker Compose로 배포). 단위 243 + 브라우저 E2E 250(4개 환경) + 운영 경로 31항목, CI 통과",
    "stack": [
     "TypeScript",
     "React",
@@ -1929,7 +1929,7 @@ window.PORTFOLIO = {
      "blocks": [
       {
        "t": "p",
-       "text": "라이브: convert.getqrmaker.com — 2026.11 공개 (10개 언어, 브라우저 언어에 맞는 판으로 자동 안내)"
+       "text": "현재 비공개 (10개 언어, 브라우저 언어에 맞는 판으로 자동 안내)"
       },
       {
        "t": "p",
@@ -2120,10 +2120,6 @@ window.PORTFOLIO = {
     }
    ],
    "links": [
-    {
-     "label": "서비스 열기",
-     "url": "https://convert.getqrmaker.com"
-    },
     {
      "label": "GitHub 저장소",
      "url": "https://github.com/vittroi384/file-converter"
